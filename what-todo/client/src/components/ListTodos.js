@@ -1,6 +1,7 @@
 import React, { Fragment, useState, useEffect } from "react";
 import DoneAllIcon from "@mui/icons-material/DoneAll";
 import Tooltip from "@mui/material/Tooltip";
+import axios from "axios";
 import "../styles/main.css";
 import EditTodo from "./EditTodo";
 
@@ -9,10 +10,7 @@ const ListTodos = () => {
 
   const deleteTodo = async (id) => {
     try {
-      await fetch(`http://localhost:8000/todos/${id}`, {
-        method: "DELETE",
-      });
-
+      await axios.delete(`http://localhost:8000/todos/${id}`);
       setTodos(todos.filter((todo) => todo.todo_id !== id));
     } catch (err) {
       console.error(err.message);
@@ -21,9 +19,8 @@ const ListTodos = () => {
 
   const getTodos = async () => {
     try {
-      const response = await fetch("http://localhost:8000/todos");
-      const jsonData = await response.json();
-      setTodos(jsonData);
+      const response = await axios.get("http://localhost:8000/todos");
+      setTodos(response.data);
     } catch (err) {
       console.error(err.message);
     }
