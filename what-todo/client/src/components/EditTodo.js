@@ -1,6 +1,7 @@
 import React, { Fragment, useState } from "react";
 import pencilIcon from "../assets/icons/pencil-solid.svg";
 import Tooltip from "@mui/material/Tooltip";
+import axios from "axios";
 import "../styles/main.css";
 function EditTodo({ todo }) {
   const [description, setDescription] = useState(todo.description);
@@ -9,11 +10,7 @@ function EditTodo({ todo }) {
     e.preventDefault();
     try {
       const body = { description };
-      await fetch(`http://localhost:8000/todos/${todo.todo_id}`, {
-        method: "PUT",
-        headers: { "Content-type": "application/json" },
-        body: JSON.stringify(body),
-      });
+      await axios.put(`http://localhost:8000/todos/${todo.todo_id}`, body);
       window.location = "/";
     } catch (err) {
       console.error(err.message);
