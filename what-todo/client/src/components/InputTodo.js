@@ -2,6 +2,7 @@ import React, { Fragment, useState } from "react";
 import AddIcon from "@mui/icons-material/Add";
 import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
+import axios from "axios";
 import "../styles/main.css";
 
 const InputTodo = () => {
@@ -13,11 +14,8 @@ const InputTodo = () => {
     try {
       if (description.trim() !== "") {
         const body = { description };
-        await fetch("http://localhost:8000/todos", {
-          method: "POST",
-          headers: { "Content-type": "application/json" },
-          body: JSON.stringify(body),
-        });
+        await axios.post("http://localhost:8000/todos", body);
+        setDescription("");
         window.location = "/";
       } else {
         setShowAlert(true);
@@ -26,7 +24,6 @@ const InputTodo = () => {
       console.error(err.message);
     }
   };
-
   return (
     <Fragment>
       <div className="box" id="heading">
