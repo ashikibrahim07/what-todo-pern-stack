@@ -39,7 +39,7 @@ You can view the video demo of the what todo [here](https://www.youtube.com/watc
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/ashikibrahim07/what-todo.git
+   git clone https://github.com/ashikibrahim07/what-todo-pern-stack.git
    ```
 
 2. Navigate to the project directory:
